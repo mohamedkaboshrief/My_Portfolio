@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     6. Modal Dialog Handling (Car Price Prediction & Telco Churn Projects)
+     6. Modal Dialog Handling (Telco Churn Project)
      ========================================================================== */
   function setupProjectModal(modalId, openBtnId, closeBtnId) {
     const modal = document.getElementById(modalId);
@@ -190,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  setupProjectModal('car-project-modal', 'open-car-modal-btn', 'close-car-modal-btn');
   setupProjectModal('churn-project-modal', 'open-churn-modal-btn', 'close-churn-modal-btn');
 
   /* ==========================================================================

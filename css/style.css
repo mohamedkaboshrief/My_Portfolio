@@ -1073,8 +1073,8 @@ ul {
 /* Future Horizon / Next Direction Card */
 .future-direction-card {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(0, 210, 255, 0.08));
-  border: 1px dashed var(--accent-indigo);
+  background: linear-gradient(135deg, var(--bg-tag) 0%, var(--bg-surface-elevated) 100%);
+  border: 1px dashed var(--border-accent);
   border-radius: var(--radius-lg);
   padding: 1.75rem 2rem;
   display: flex;
@@ -1082,6 +1082,7 @@ ul {
   justify-content: space-between;
   gap: 2rem;
   margin-top: 0.5rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .future-direction-info {
@@ -1094,8 +1095,9 @@ ul {
   width: 48px;
   height: 48px;
   border-radius: var(--radius-md);
-  background: rgba(99, 102, 241, 0.15);
-  color: var(--accent-indigo);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1111,12 +1113,13 @@ ul {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
 }
 
 .future-direction-desc {
   font-size: 0.92rem;
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .future-tags {
@@ -1128,12 +1131,12 @@ ul {
 
 .future-pill {
   padding: 0.4rem 0.9rem;
-  background: rgba(99, 102, 241, 0.12);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-accent);
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent-indigo);
+  color: var(--accent-primary);
 }
 
 /* --- Projects Section --- */
@@ -1161,12 +1164,16 @@ ul {
   box-shadow: var(--shadow-md);
 }
 
-/* Featured ML Projects - 2-Column Compact Layout */
+/* Featured ML Project - Full-Width Showcase Card */
 .project-card.featured-project {
-  grid-column: span 6;
+  grid-column: 1 / -1;
   border-color: var(--border-accent);
   background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-surface-elevated) 100%);
   box-shadow: var(--shadow-glow-card);
+}
+
+.project-card.featured-project .metrics-grid {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .project-card.featured-project::before {
@@ -1752,6 +1759,10 @@ ul {
   line-height: 1.7;
 }
 
+.objective-subtext + .objective-subtext {
+  margin-top: 1rem;
+}
+
 /* --- Contact Section --- */
 .contact-grid {
   display: grid;
@@ -2072,8 +2083,7 @@ textarea.form-control {
   height: 16px;
 }
 
-/* --- Project Details Modals (<dialog>) --- */
-dialog#car-project-modal,
+/* --- Project Details Modal (<dialog>) --- */
 dialog#churn-project-modal {
   margin: auto;
   padding: 0;
@@ -2088,7 +2098,6 @@ dialog#churn-project-modal {
   box-shadow: var(--shadow-lg);
 }
 
-dialog#car-project-modal::backdrop,
 dialog#churn-project-modal::backdrop {
   background-color: rgba(5, 8, 15, 0.78);
   backdrop-filter: blur(6px);
@@ -2372,7 +2381,8 @@ dialog#churn-project-modal::backdrop {
     grid-column: span 12;
   }
 
-  .metrics-grid {
+  .metrics-grid,
+  .project-card.featured-project .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2460,7 +2470,8 @@ dialog#churn-project-modal::backdrop {
     padding: 1.25rem;
   }
 
-  .metrics-grid {
+  .metrics-grid,
+  .project-card.featured-project .metrics-grid {
     grid-template-columns: 1fr;
   }
 
